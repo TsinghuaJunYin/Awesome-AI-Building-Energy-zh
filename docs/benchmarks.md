@@ -1,187 +1,179 @@
-# 采光预测：指标、模拟与比较基线
+# 建筑能耗数据与评测口径
 
-## 保留输出定义
+数据规模、可用输入与测试对象共同决定结论适用范围。下表用于选择任务，不把不同目标的误差列成同一排行榜。
 
-| 输出 | 原始出处/示例 | 不能省略的实验信息 |
+| 资源 | 数据及目标 | 可支持的比较 | 使用边界 |
+| --- | --- | --- | --- |
+| [UCI Energy Efficiency / 原论文2012](https://archive.ics.uci.edu/dataset/242/energy+efficiency) | 12基础形体的768个模拟参数组合，8个静态特征，HL/CL | 小型静态设计负荷回归及算法入门比较 | 非768栋实测楼，无独立气候轴；[数据DOI](https://doi.org/10.24432/C51307)，CC BY4.0 |
+| [BDG2，Scientific Data 2020](https://doi.org/10.1038/s41597-020-00712-x) | 非住宅多表计、逐时实测；配天气及元数据 | 整楼能耗预测、数据清洗、异常分析 | 多个表计可属于同一建筑；水量等通道不能直接按能耗相加；竞赛子集与全库范围分开 |
+| [BuildingsBench，NeurIPS 2023 D&B](https://papers.nips.cc/paper_files/paper/2023/hash/3f17bf868966df01ca125e5bbc9ee24e-Abstract-Datasets_and_Benchmarks.html) | Buildings-900K模拟预训练，真实建筑零样本/微调评测 | 仿真预训练能否迁移至真实负荷序列 | 预训练和评测集合分开，住宅与商业楼分别报告；[OEDI数据入口](https://data.openei.org/submissions/5859) |
+| [RESCAST-100K，NeurIPS 2026 E&D](https://arxiv.org/html/2606.02852v1) | 住宅模拟与真实数据源；总负荷、HVAC负荷、室温 | 特定领域留出、缺失输入与sim-to-real | 既有实验分别实例化三个目标，不把多目标数据误写为已验证联合预测器 |
+| [Smart Buildings Control Suite，NeurIPS 2026 E&D](https://arxiv.org/html/2410.03756v3) | 商业楼运行数据、校准模拟器、交互控制 | 回放预测保真度与模拟闭环策略 | 校准温度误差与部署节能分开；辅助控制基准 |
+
+## 设计与校准实验补充
+
+| 研究 | 主要可计算量 | 额外验证需要说明 |
 | --- | --- | --- |
-| 光照物理量 | [Radiance 1994](https://doi.org/10.1145/192161.192286) | 几何、材料、天空、采样参数、单位及传感网格；亮度与照度区分 |
-| UDI | [Nabil/Mardaljevic 2005](https://doi.org/10.1191/1365782805li128oa) | 原始100–2000lux；上下限、时间权重和逐点/全工作面聚合规则 |
-| DA空间场 | [MHF 2026](https://doi.org/10.1016/j.enbuild.2026.117541)、[多窗组合2026](https://doi.org/10.1016/j.enbuild.2026.117687) | 照度阈值、占用时段、天气、输出比例/百分数；汇总不保留全部时序重叠 |
-| DGI | [稀疏天花输入2025](https://doi.org/10.1016/j.buildenv.2024.112163) | 保留眼高/视向及DGI阈值22，不与DGP概率指标合并；平均误差与事件识别错误分开 |
-| DGP | [Wienold/Christoffersen 2006](https://doi.org/10.1016/j.enbuild.2006.03.017) | 视点、视向、亮度数据与主观评价；不当工作面照度的另一名称 |
-| 模型中的UDI变体 | [DayANN 2026](https://doi.org/10.3390/app16062757) | 300–3000lux与原始范围分开，不直接合并排行榜 |
+| [MOBO-Envelope，2026](https://doi.org/10.1016/j.buildenv.2026.115340) | 搜索层围护U值等目标；高保真层整楼EUI等量 | 代理随机测试与优化后候选测试分开；按高保真目标重判Pareto前沿 |
+| [模式校准，2016](https://doi.org/10.1016/j.apenergy.2015.12.026) | 月电力及燃气模拟与账单偏差 | 月量一致不足以单独证明逐时负荷、峰值、室温响应或参数唯一性 |
+| [Image2Sim/GAXGBoost，2025](https://doi.org/10.1016/j.autcon.2025.106556) | 图像到模拟几何与房间性能反馈 | 先分离几何转换失败、模拟失败和代理误差；连接平面与能耗建模 |
 
-## 扩展输出与评价边界
+## 建议随结果共同公布的最小信息
 
-| 扩展输出 | 代表来源 | 比较边界 |
+- **对象划分**：公开building_id/site_id与时间区间；说明同一建筑的表计是否跨集合、是否共享气候或运行制度。
+- **输入可得性**：区分实测未来天气、天气预报与事先约定时程；说明测试时是否使用实际不可提前获得的信号。
+- **学习预算**：分别报告零样本、少量目标域适配和全部目标域训练；固定训练时长、调参预算与早停来源。
+- **误差含义**：注明单位、归一化分母、每楼平均还是按体量加权；峰值/极端工况与年度累计量分别报告。
+- **数据处理**：记录原始/清洗版本、缺失和异常处理；先划分，再仅由训练集合拟合处理参数。
+
+这些比较按任务差异组织研究设计。[AEI 2026流程研究](https://doi.org/10.1016/j.aei.2026.104579)提供直接相关的标准化研究入口；按研究的数据准备、训练与评价三阶段组织对照。
+
+## UCI基准的三种泛化问题
+
+| 问题 | 建议划分 | 可支持的结论 |
 | --- | --- | --- |
-| 工作面照度与调光动作 | [SolarLab 2026](https://doi.org/10.1016/j.energy.2026.141903) | 全范围回归、300–1000lux区间及500lux动作评价分别给出；误调暗与误不调暗分开 |
-| 年度方向性光暴露 | [GLoD 2026](https://doi.org/10.1016/j.buildenv.2026.115367) | 工作面与头部多方向TAI分别评价，固定几何细节层级 |
-| 相对视觉偏好 | [HDR偏好2026](https://doi.org/10.1016/j.buildenv.2025.113761) | 相邻条件配对标签，保留个人、工位与日期；不是绝对照度阈值 |
-| 夜间melanopic EDI | [城市夜光2026](https://doi.org/10.1016/j.buildenv.2026.114276) | 记录光谱权重与夜间人工光条件；不与日光照度或健康结局混排 |
-| 室外竖直照度 | [ANFIS 2026](https://doi.org/10.1016/j.enbuild.2026.118361) | 四朝向、同站跨年测试；DNI/DHI输入不等于室内传输已求解 |
+| 同一参数化设计空间的插值 | 随机行留出，公开种子与预处理 | 固定模拟分布内的预测能力 |
+| 未见基础形体 | 根据原形体ID或公开的几何分组规则留出 | 固定模拟条件下的形体迁移 |
+| 未见气候或实际占用行为 | 原表不足以直接构造，需要新增数据 | 有独立测试域后才能评价气候/行为迁移 |
 
-## 物理参考实现
+以上为实验设计建议，不是原论文已完成这些全部对照的声明。
 
-年度空间指标需记录标准版本：[IES LM-83-12](https://webstore.ansi.org/preview-pages/IESNA/preview_IES%2BLM-83-12.pdf)是2012历史方法，IES现标为deprecated；[ANSI/IES LM-83-23](https://ies.org/products/approved-method-ies-spatial-daylight-autonomy-sda-and-annual-sunlight-exposure-ase/)为2023更新。复用旧论文的sDA/ASE时保留其原始标准、遮阳处理、占用与后处理规则，不能仅因指标缩写相同就合并结果。
+## 新增四刊中的三种评价边界
 
-光谱任务采用[CIE S 026/E:2018](https://doi.org/10.25039/s026.2018)的计量定义，分别注明photopic照度、melanopic EDI及其他加权量；作者新提出的sCDA另列。人眼暴露的测量面和时段，与工作面采光目标分别记录。
+| 研究 | 对象与协议 | 应保留的区别 |
+| --- | --- | --- |
+| [BEPP，JBE2026](https://doi.org/10.1016/j.jobe.2026.117046) | 15栋训练、异站点5栋测试；24–336小时；受控异常/缺失 | 原始真实故障与注入实验、MSE与RMSE、清洗与骨干收益分别记录；数值比较需统一缩放和单位 |
+| [热航测/EPC，SCS2026](https://doi.org/10.1016/j.scs.2026.107589) | EPC派生EUI的筛选集回归及未过滤尾部诊断 | EPC标签与表计实测、常规回归与异常分诊、无泄漏特征与含能耗代理的上界分开 |
+| [Hypercube，Applied Energy2026](https://doi.org/10.1016/j.apenergy.2026.128467) | 自适应代表单元/物理模拟，巴黎及旧金山验证 | 城区总量与逐栋误差、代表性压缩与新城市泛化、局部计算和端到端时间分别检验 |
 
-气候边界可追溯到[Perez全天空亮度模型1993](https://doi.org/10.1016/0038-092x(93)90017-i)，复用原始模型时同时参照[同年更正](https://doi.org/10.1016/0038-092X(93)90157-J)。输入辐照度、天空亮度分布与室内照度分别验证，避免将整条模拟链的偏差全部归给AI代理。
+[可检验对照设计](evidence.md)给出进一步验证方式。
 
-[Radiance官方源码页](https://www.radiance-online.org/download-install/radiance-source-code)区分正式版、HEAD和历史版本。[LBNL GitHub镜像](https://github.com/LBNL-ETA/Radiance)默认分支为cvsimport，代码在[master](https://github.com/LBNL-ETA/Radiance/tree/master)，根目录见src与test。[License.txt](https://github.com/LBNL-ETA/Radiance/blob/master/License.txt)为Radiance Software License 2.0。
+## 组合、空间转换与文献统计的评价单位
 
-模拟器、天空模型与指标后处理分别记录版本，训练/测试采用相同单位和输出刻度。先做模拟收敛与实测对照，再评价代理误差；不将模拟器与现实之间的偏差归为学习模型性能。
+| 来源 | 评价单位 | 易混淆之处 |
+| --- | --- | --- |
+| [CBML2018](https://doi.org/10.1016/j.apenergy.2018.07.011) | 组件训练及结构变化后的组合测试 | 熟悉构件的新组合不等于新构件/新气候；组件验证与整楼验证分开 |
+| [MCGAN楼群2026](https://doi.org/10.1016/j.scs.2026.108004) | 五气候区5466模型；武汉1211候选/161 Pareto解 | 参数、生成几何和重新模拟指标分开；等权TOPSIS不是全部目标全面改善 |
+| [Cities2019](https://doi.org/10.1016/j.cities.2019.102467) | 三维城市模型、多层存量模板与动态模拟 | 基础物理建模不是AI；逐时输出不等于逐栋实测验证 |
+| [UBEM综述2026](https://doi.org/10.1016/j.scs.2026.107665) | 103研究、18项同时报告精度/效率 | 文献跨研究相关不是统一模型对照，纳入文献截至2024 |
+| [ML综述2025](https://doi.org/10.1016/j.jobe.2025.112295) | 431文献，2012–2023 | 计量聚类不是预测任务性能排名，不覆盖后续两三年的模型 |
 
-## 最低比较组
+## 建模接口与可控模拟中的验证层次
 
-空间预测按整房间/整几何划分，传感点整体留出；气候、材料和外部遮挡分别测试。年度指标保留阈值附近达标翻转、空间暗区/亮区误差与方案排序。眩光另保留尾部压力集和视向，不仅报告平均R²。多窗任务增加逐时照度组合参照，见[数学例子与研究设计](evidence.md)。
+| 来源 | 验证对象 | 需单列的口径 |
+| --- | --- | --- |
+| [HVAC富集2026](https://doi.org/10.1016/j.apenergy.2025.127171) | 不同拓扑完整度的模拟模型、单楼账单比较 | 拓扑完整与参数/运行真实性，规则检查与能耗验证 |
+| [IFC几何检测2026](https://doi.org/10.1016/j.jobe.2026.115667) | 三类仿真关键几何错误/住宅模型 | 检出与修复、协作导出与能耗精度分别评价 |
+| [因果图Seq2Seq2026](https://doi.org/10.1016/j.apenergy.2026.127998) | BOPTEST v0.9.0模拟工况与OOD预测 | 观测关系、受控干预、跨案例/实楼迁移及代码开放分别核实 |
+| [AutoBEM2026](https://doi.org/10.1016/j.scs.2026.107700) | 全国生成模型与改造/气候场景 | 模型覆盖不等于实测覆盖；MAv1/MAv2、楼型/城区/逐栋结果分开 |
 
-[论文目录](papers.md) · [来源索引](by-source.md)。
+## 跨楼适应与零样本预测分开
 
-## 城市与现场扩展的比较单位
+| 方法 | 目标域信息 | 比较时应固定 |
+| --- | --- | --- |
+| [CNN–Transformer迁移，JBE2026](https://doi.org/10.1016/j.jobe.2025.114695) | 比较源/目标数据量，案例12月源/2月目标较优，五种迁移策略 | 目标标签预算、覆盖季节、冻结/微调范围；0.670为最高迁移改善率口径 |
+| [CFTR，ENB2026](https://doi.org/10.1016/j.enbuild.2026.117530) | 五楼校园逐楼留出，3%–10%目标时间前缀用于校准 | 前缀连续性、残差/归一化只在允许数据拟合，独立测试与源楼隔离 |
 
-[SCS2025综述](https://doi.org/10.1016/j.scs.2025.106194)区分室内daylight availability、表面solar potential与转换后的PV potential；lux、辐射能量和发电量分别记录，不合并为同一预测标签。城市密度、树木、楼间遮挡、气候范围和验证方式须随模型一起给出。
+二者均不按零目标标签方法记数；百分比和月数需转为相同时间/工况预算后再比较，且同校园测试不替代跨城市验证。
 
-[JBE2026窗区模型](https://doi.org/10.1016/j.jobe.2026.116166)展示现场日内样本与天气事件的不同粒度。模型训练样本数、独立天数、事件数和房间数分别报告；详细天气留出设计见[证据页](evidence.md)。
+## SENSE：生成与增强的两种评价协议
 
-## 物理约束与跨地点工具的报告口径
+| 项目 | 口径 | 比较边界 |
+| --- | --- | --- |
+| [MUSE论文数据](https://arxiv.org/html/2605.18101v1) | 四城2788个2km×2km瓦片，年度能耗类别图 | 瓦片不是独立建筑；四城覆盖不自动等于整城留出 |
+| 类别与区域能耗 | 四类能耗含背景；NMBE/CVRMSE评价瓦片总量 | mIoU、逐栋连续值和小时峰值分别报告；不等物理守恒保证 |
+| 原文4.3与4.4 | 前者全训练样本评价生成，后者20%真实训练预算评价增强 | 两种协议分开，不把全数据生成器混入少标签结论；分箱/预处理也须训练内拟合 |
+| [当前MUSE资源](https://huggingface.co/datasets/skl24/MUSE) | 扩展资源含五城市文件及Carbon_labels | 扩展资源包含五城文件及碳标签；论文四城实验范围见对应数据版本 |
 
-[PINN2025](https://doi.org/10.1016/j.jobe.2024.111726)的目标为DA，[DPPT2025](https://doi.org/10.1016/j.jobe.2025.113496)预测sDA/ASE；点的年度比例、工作面面积比例及太阳暴露分别记录，不把误差直接换成lux。PINN的超参数优化成本与单次推理耗时分开。DPPT原文不同段落的LM编号不一致，复用时核对实际指标阈值、占用时段与计算版本，不根据单一关键词猜测。
+## DySENSE：空间单位、月度配对与改善分母
+
+| 项目 | 原文/资源口径 | 阅读边界 |
+| --- | --- | --- |
+| [MUSE2论文](https://arxiv.org/html/2611.17878v1) | 四城2565个初筛瓦片；城市平衡后23880月度配对，12个月 | 初筛地块、平衡样本和独立建筑数分别计；100m标签再栅格化不等512像素独立实测 |
+| 标签/划分 | 十类含背景；固定20%测试按瓦片隔离 | 月份配对不是独立地块；瓦片隔离与未见城/年分别评价 |
+| 25%训练示例 | mIoU .3687→.4555，CVRMSE 33.58%→15.31% | mIoU增加.0868；CVRMSE下降18.27个百分点，不是18.3%节能 |
+| [当前HF数据页](https://huggingface.co/datasets/skl24/MUSE2) | 资源显示25875行；论文样本配对数按其数据版本组织 | viewer行数不替代论文23880配对数 |
 
 
 ## 结构化研究协议
 
 [JSON](../data/study-protocols.json) · [CSV](../data/study-protocols.csv)
 
-协议按任务、输入输出、规模单位、来源标注、划分、泛化、泄漏、指标、基线、预算、版本、入口及许可组织；房间、建筑、时间点、参与者和重采样各用对应统计单位。
-
-## DF链式预测与遮挡条件化的空间场
-
-[MTL-Light](https://doi.org/10.3390/buildings16102025)在384个受控办公房间模拟中串联DF均值、极值及首段达标深度；采用80/20划分、训练内五折选择与折外链式特征。固定数据和调参预算后，改变链顺序并扰动前序输出，可以定位共享信息与误差传播。
-
-[SegFormer DF预印本](https://arxiv.org/abs/2610.33737)结合房间mask及水平／天顶遮挡角，逐窗预测后组合DF。18个真实建筑模型的102房间使用Radiance作参考；低DF表对应90房间子集。按整栋源建筑划分，并分别评价连续DF、阈值面积与房间均值，可以连接局部误差和设计判断。
+按任务、输入输出、原始数量单位、来源标注、划分、泛化、泄漏、指标、基线、预算、版本、入口与许可组织。原文结果与建议比较分列；建筑、表计、时间点、滑窗及模拟抽样分别计量。
 
 
-## 研究协议：独立性、量纲与决策
+## 源域、目标域与决策协议
 
-协议按研究组组织，图像、位置配对、时步、人员与气候区分别计量。室外散射照度通过光度传输接口接入工作面决策；区间半宽明确保存。
+建筑、热区、表计、日期、模拟与模型组合分别计量；静态属性、发布天气、回顾观测和目标标签按可用性组织。
 
-| 研究 | 规模 | 指标 | 划分／迁移 |
+| 研究 | 输入与参照 | 规模单位 | 指标 |
 | --- | --- | --- | --- |
-| [Non-intrusive prediction of daylight glare probability using CNN-based algorithm for indoor daylighting and solar control](https://doi.org/10.1016/j.solener.2026.115035) | 1000 HDR_images; 12 predefined_locations; 4 locations_per_image; 4000 image_coordinate_samples | DGP R²; MSE; location error; end-to-end latency |  |
-| [Enhancing Building Energy Efficiency with a Modular AI-based Smart Lighting System](https://doi.org/10.1145/3798095) | 230 collection_days; 2 workplane_positions; 6 luminaires; 42 office_area_m2 | illuminance prediction; artificial-lighting demand; installation/cost scenarios |  |
-| [Multi-indicator performance prediction in residential buildings: A multimodal fusion method based on cross-attention](https://doi.org/10.1016/j.buildenv.2026.114603) | 14 climate_cities; 5 climate_zones | MAE; RMSE; R²; MAPE; CV-RMSE by target |  |
-| [Overcoming Computational Limits in Classroom Lighting Design through Machine Learning–Based Prediction](https://doi.org/10.1061/JAEIED.AEENG-2272) | 4 climate_zones | target-wise prediction; leave-one-climate-out transfer | Leave one climate out; four climates |
-| [A spatiotemporal indoor thermal and visual quality prediction framework based on a structured multi-branch CNN–LSTM network](https://doi.org/10.1016/j.buildenv.2026.114378) | 案例协议 | temperature RMSE°C; humidity RMSE%RH; illuminance RMSE lx |  |
-| [Diffuse Horizontal Illuminance Estimation and Predictive Uncertainty Quantification for Daylighting Applications](https://solarlits.com/article/jd-2026-00016) | 1 measurement_stations; 1 sampling_interval_minutes; 1 training_years; 5 external_test_years; 95438 training_records | nRMSE; nMBE; nMAE; R²; coverage; interval semi-width klux | Train 2024; external tests 2019–2023 |
-| [Explainable artificial intelligence for multimodal visual comfort prediction: Integrating environmental, physiological, and perceptual data](https://doi.org/10.1177/1420326X261490703) | 6 ensemble_classifiers; 3 comfort_classes | classification accuracy; SHAP feature contributions | Leave one subject out |
-| [Using computer-vision AI for occupant-centric control of solar shading](https://doi.org/10.1051/e3sconf/202675704003) | 3 people; 2 light_source_directions; 2 light_change_states; 3 repeats_per_case; 36 control_trials; 18 glare_removal_trials; 18 reopening_trials | glare removal success; reopening success; reaction time; subject judgment |  |
-| [AI-based DSS framework for multi-objective daylighting optimization of a high-performance office in Nizwa, Oman](https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2026.1991078/full) | 12 design_variables; 30 preliminary_cases; 450 search_individuals; 89 Pareto_solutions | UDI; cDA; DGP; GA; Composite Performance Score |  |
-| [Graph attention spatio-temporal graph neural network based human–light interaction modeling for indoor lighting environments](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0358774) | 7 collection_days; 1 sampling_interval_seconds; 302400 time_steps; 6 human_nodes; 8 luminaire_nodes | MAE;MSE;RMSE;R²;target sensor illuminance | Chronological contiguous70/15/15 |
+| [A Model-Agnostic Correction Framework for Short-Term Building Load Forecasting](https://arxiv.org/abs/2610.31959) | 历史负荷、协变量与天气摘要; 9模拟AlphaBuilding/12ASU/10UCF | 31 building_cases; 3 source_datasets; 8 backbones; 4 horizons | MSE; MAE; R²; retrieval cost |
+| [An End-to-end Building Load Forecasting Framework with Patch-based Information Fusion Network and Error-weighted Adaptive Loss](https://arxiv.org/abs/2604.13714) | 历史负荷及环境特征; 两组建筑负荷数据 | 2 datasets | MSE; MAE; RMSE; MAPE; R²; IA |
+| [Thermal-GEMs: Generalized Models for Building Thermal Dynamics](https://doi.org/10.1145/3744256.3812565) | 多建筑历史与目标少量数据; 合成与实测 | 4 multisource_architectures; 16 source_count_regime_lower; 32 source_count_regime_upper; 1 source_history_years | MAE; source-count sensitivity; fine-tuning cost |
+| [BuilDyn: Excitation-Driven Data Generation for Building Thermal Dynamics Modeling and Control](https://doi.org/10.1145/3765611.3815432) | FMU与激励配置; BuilDa/FMUs | 1 demonstration_buildings | State-space coverage; model forecasting; control performance |
+| [A Physics-Informed Neural Operator for Thermal Ranking of Low-Cost Wall Materials in Hot-Dry Climates](https://arxiv.org/abs/2607.25668) | 材料及边界条件九参数; Crank–Nicolson周期日参考 | 5 materials; 9 parameters; 1500 periodic_day_solutions; 150 small_data_PINO_samples; 300 comparison_FNO_samples | Relative L2; peak inner-surface MAE(K); time lag(h); decrement factor; ranking |
+| [BEMEval-Doc2Schema: Benchmarking Large Language Models for Structured Data Extraction in Building Energy Modeling](https://arxiv.org/abs/2602.16926) | 建筑文档与模式; HERSL100/NRELiUnit/NISTNZERTF | 3 source_collections; 2 LLM_variants | KVOR; schema depth; prompt regime |
+| [Neural Parameter Estimation of RC Thermal Building Models for Model Predictive Control](https://arxiv.org/abs/2604.05904) | 源楼预训练和目标热记录; 模拟与真实楼宇 | 8 simulated_buildings; 3 measured_buildings; 2 RC_configurations | Prediction error; parameter estimation; MPC cost; compute |
+| [Uncertainty-Aware Transfer Learning for Cross-Building Energy Forecasting: Toward Robust and Scalable District-Level Energy Management](https://arxiv.org/abs/2605.29733) | 源目标分项负荷; Aalborg教育楼/EMPA NEST | 1 source_buildings; 1 target_buildings; 4 freezing_strategies; 455 probe_trainable_parameters | TRI; PICP; interval width; error; target data budget |
+| [Very Exciting: Zero-Shot Model Predictive Control of Buildings via Excitation-Based Generalized Transfer Learning Models](https://arxiv.org/abs/2609.12853) | 激励源运行轨迹; 模拟建筑 | 32 simulated_targets | MPC cost; violations; prediction error |
+| [Toward a foundational thermal model for residential buildings](https://arxiv.org/abs/2605.01364) | 静态属性与动态输入; EnergyPlus/RESSTOCK CityLearn模拟 | 247 homes; 100 Texas_homes; 100 California_homes; 47 Vermont_homes; 3 climates; 5 control_modes | RMSE(°C); MAPE; control-mode transfer |
+| [Machine Learning and Time-Series Foundation Models for Day-Ahead Electricity Forecasting in a University Building](https://arxiv.org/abs/2610.12638) | 历史小时电量、日历与回顾天气; 大学建筑小时计量 | 1 buildings; 57 test_days; 1368 test_hours | MAE(kWh); RMSE(kWh); MAPE; paired daily bootstrap; fitting/inference time |
+| [Physics-Informed Global Model Development via Federated Learning for Indoor Temperature Prediction Toward Advanced Building Control](https://doi.org/10.1007/s44515-026-00031-z) | 本地热区数据与RC约束; 热区与留出客户端 | 4 target_zones | RMSE(°C); MAE(°C); one/multi-step error |
 
 
-## 从设计池到现场照明的协议
+## 模拟、生成与迁移的评价单位
 
-| 研究 | 样本及单位 | 输出 | 评价 |
-| --- | --- | --- | --- |
-| [Machine-learning-based surrogate models for daylight–glare optimisation in adaptive-reuse heritage buildings](https://doi.org/10.1177/17442591261483172) | 15625 shape_candidates; 7500 annual_simulations; 119 position_screen_candidates | sDA、平均照度与sDG | RMSE;MAE;R²;Spearman;Recall@TopK;sDA;sDG |
-| [Multi-objective optimisation of building envelopes: A surrogate-assisted three-tier verification framework](https://doi.org/10.1016/j.buildenv.2026.115340) | 3 climate_cases; 5 random_seeds; 5 CV_folds; 789 verified_Pareto_designs; 200 initial_LHS_points | 热、结构、采光、成本目标与复核前沿 | R²;Spearman;hypervolume;sDA;ASE1000,250;annual EUI;cost |
-| [Intelligent Control Strategies for Kinetic Façades Using Artificial Neural Networks and Multi-Criteria Decision-Making: Achieving Energy Efficiency and Visual Comfort](https://solarlits.com/article/jd-2026-00119) | 3200 daylight_samples; 25740 hourly_energy_simulations; 4 decision_strategies | rUDI、Ev、逐时能耗及控制角度 | R²;MAE;rUDI;Ev;sDA;glare control;annual total energy |
-| [Optimizing the Tree Allocation Problem for Sustainable Neighborhoods Using Surrogate Models for Daylight, Solar Radiation, Outdoor Comfort, and View Assessment](https://solarlits.com/article/jd-2026-00193) | 1000 samples_per_allocation; 2 allocation_types; 20 design_parameters; 100 generations; 50 population; 5 clusters | UTCI/辐射代理、UDI/绿视约束 | R²;MAE;UTCI;incident radiation;UDI;green view |
-| [Adaptive lighting control in intelligent buildings using artificial neural networks: design, implementation, and experimental validation](https://www.nature.com/articles/s41598-026-58858-4) | 4 field_months; 60 feedback_interval_seconds; 50 training_repeats; 1 control_zones; 500 minimum_illuminance_lux | 灯具调光比例与实测照度/电量 | R²;lighting electrical energy;minimum-illuminance compliance |
-| [Optimization -informed design of office buildings in Egypt’s new capital using supervised machine learning regression and genetic algorithms](https://doi.org/10.1016/j.buildenv.2026.114614) | 50 thermal_zones | 能源及环境性能目标 | Target-specific regression error;EUI;environmental objectives |
-| [Rapid Evaluation of University Classrooms Using an MLP Classification Model Based on Daylight–Thermal Performance](https://www.mdpi.com/2075-5309/16/8/1566) | 50 survey_classrooms; 10 survey_campuses; 2500 simulated_designs; 312 positive_designs; 2188 other_designs; 2000 training_designs; 500 test_designs; 11 design_parameters | Pareto分类标签 | Accuracy;recall;F1;sDA;UDI;DGP;heating energy |
-| [Transfer learning-based multi-physics surrogate modeling and low-carbon optimization for complex public buildings](https://doi.org/10.1016/j.energy.2026.141159) |  | 多任务性能预测及优化候选 | Prediction error;target sample budget;multi-objective performance |
-| [An intelligent model for managing visual comfort and building energy consumption through facade control using reinforcement learning](https://www.nature.com/articles/s41598-026-67633-4) | 3 weather_cities; 3 facade_states | 离散动作与模拟能源/DGP | DGP;reported hourly W/m²;action accuracy |
-| [Multi-objective intelligent optimization and control of indoor thermal and light environment based on NNMPC](https://link.springer.com/article/10.1007/s44163-026-02299-5) | 5 building_storeys; 8 envelope_variables; 100 optimization_population; 200 optimization_iterations | 环境预测及空调/照明控制 | Target-specific prediction error;illuminance compliance;PPD;IGD;HV;energy |
-
-
-## 建筑几何与工程评价协议
-
-场景、建筑、构件、运行和候选数量各有单位。混合领域基准保留建筑子集，论文、数据与软件权限分别组织。
-
-| 研究 | 任务与参照 | 规模单位 | 指标 |
-| --- | --- | --- | --- |
-| [An integrated framework for optimizing daylighting and thermal performance of subtropical secondary school buildings via measurement, simulation and machine learning](https://doi.org/10.1016/j.enbuild.2026.117501) | 现场校准的学校形态与采光多目标设计; 中学现场校准及参数化模拟 |  | Daylight objectives;thermal comfort;energy;GBR error;SHAP;verified Pareto quality |
-| [Multi-objective optimization of daylighting performance and thermal comfort in elevated subway stations: Integrating field calibration and data-driven analysis](https://doi.org/10.1016/j.enbuild.2026.117928) | 高架车站窗墙比与透射率耦合设计; 类型调查、武汉五站测量与模拟 | 551 typology_survey_buildings; 5 field_calibration_stations; 10 architectural_parameters | UDI100–2000;SET* comfort;surrogate error;SHAP;Pareto feasibility |
-| [How do urban morphology and façade design parameters synergistically affect building energy use, daylight, and outdoor thermal comfort? Explainable machine learning-based approach](https://doi.org/10.1016/j.buildenv.2026.115010) | 城市形态与立面对DF的联合影响; LHS物理性能模拟 | 16 retained_variables; 11 urban_form_variables; 5 facade_variables | DF prediction error;EUI;UTCI;SHAP;parameter interactions |
-| [A machine learning approach for predicting thermal and visual comfort in naturally ventilated hospital buildings in rural regions](https://doi.org/10.1016/j.buildenv.2026.114663) | 自然通风医院的视觉舒适分类; 自然通风乡村医院现场调查 | 529 field_feedback_records; 31 reported_variables; 6 model_families | Accuracy;F1;confusion matrix;MSE;RMSE;SHAP |
-| [Graph Representation and Operator Sensitivity in GNN-based Daylight Prediction](https://research.tudelft.nl/en/publications/graph-representation-and-operator-sensitivity-in-gnn-based-daylig/) | 采光图表征与消息传递算子的控制比较; 单窗房间采光代理 | 2 graph_formulations; 5 message_passing_operators | DF error;operator variance;feature ablation;rotation/scale response |
-| [EEG-based investigation of indoor occupant tolerance under “three elements of stimuli”: Taking glare perception as an example](https://doi.org/10.1016/j.enbuild.2026.118222) | 动态眩光下EEG不适窗口与遮阳行为; 模拟刺激聚类与实验舱重放 | 10 participants; 14 stimulus_profiles; 1896 recorded_minutes; 2 collection_batches | AUC;accuracy;EEG features;stimulus intensity/duration/rate;lead time;false alarms |
-| [A virtual reality investigation of dual-aspect classroom daylighting: balancing adolescent satisfaction and daylight provision](https://doi.org/10.1016/j.enbuild.2026.117249) | 双面开窗的VR感知与年度采光比较; 现场教室、VR和气候采光模拟 | 40 presence_questionnaire_participants | IPQ;subjective satisfaction;cognitive tasks;gaze;DA;UDI |
-| [When the sun is in occupants' field of view: assessing discomfort glare, thermal comfort, and overall comfort](https://doi.org/10.1016/j.enbuild.2026.118099) | 真实太阳入视野时的光热交叉评价; LOBSTER真人与真实太阳实验 | 2 glare_levels; 2 thermal_levels; 4 factorial_conditions | DGP;visual ratings;thermal ratings;overall comfort;physiology;mixed effects |
-| [Spatiotemporal and occupant-centered assessment of circadian-effective daylight exposure in a single-sided window room in Sapporo](https://doi.org/10.1016/j.buildenv.2026.115046) | 时空与视向条件下的眼部m-EDI暴露; Sapporo单房间ALFA模拟 | 1 modeled_room_typologies | m-EDI;area≥250lx;exposure probability;time/season/weather interactions |
-| [Advancing spectrally selective window design: From energy–centric to energy–daylight–color coupling](https://doi.org/10.1016/j.buildenv.2026.114708) | 固定平均透射率下的光谱形状比较; 北京全年实测日光谱 | 8 representative_glazing_spectra; 360 spectral_wavelength_min_nm; 830 spectral_wavelength_max_nm | M/P;CCT;color rendering;window-induced color difference;spectral-average transmittance |
-| [Spectral power distributions regulate pupillary adaptive adjustment via Melanopic equivalent daylight illuminance: A basis for optimizing healthy luminous environments](https://doi.org/10.1016/j.buildenv.2026.114469) | 光谱、mel-EDI与瞳孔响应校准; 光学实验室受控光源 | 20 participants; 11 LED_channels | mel-EDI;relative pupil diameter;brightness ratings;EEG arousal |
-| [Task-dependent effects of dynamic daylight on alertness and cognitive control in a university multimedia classroom](https://doi.org/10.1016/j.buildenv.2026.115154) | 动态日光、任务及时间的多模态评价; 真实大学多媒体教室重复测量 | 44 participants; 3 aperture_conditions; 3 times_of_day; 2 cognitive_tasks | SART;Stroop;illuminance CV;screen/background ratio;ECG;fNIRS;mixed effects |
-
-
-## 采光设计与校准协议
-
-方案、现场点、球场、日期和配对条件各自保留单位；占用时段、天气与指标定义随研究分别组织。
-
-| 研究 | 规模单位 | 指标 |
-| --- | --- | --- |
-| [A Multilevel Penalty Function-Based NSGA-II Framework for Vertical Shading Devices: Optimizing Daylight Performance](https://solarlits.com/article/jd-2026-00212) | 5 profile_control_points; 30 population; 60 generations | UDI100–3000;sDA;ASE;feasible fraction;simulator calls |
-| [Deterministic Daylight Optimization of Rectangular Window Geometry: Extended Sky Factor Screening and Honeybee–Radiance Evaluation](https://solarlits.com/article/jd-2026-00213) | 48905 viable_window_configurations; 295 Radiance_shortlist_states; 3 field_reference_points | Sky Factor;TAD;DF;contrast ratio;field MAPE;shortlist recall |
-| [Optimizing Daylighting and Energy Performance through Lightwell Placement with Façade Modifications in a Tropical Public Library](https://solarlits.com/article/jd-2026-00191) | 1 case_buildings | sDA300/50%;ASE1000,250h;glare;EUI;spatial coverage |
-| [Optimizing Horizontal Shading Devices for Daylight Performance and Energy Efficiency in Kathmandu's Office Buildings: A Multi-Objective Study Under Current and Future Climate Scenarios](https://solarlits.com/article/jd-2026-00117) | 210 simulated_designs; 33 nondominated_designs; 16 daylight_feasible_designs; 3 feasible_ASE_zero_designs | sDA;ASE;EUI;Pareto membership;feasibility;climate regret |
-| [Multi-Criteria Evaluation of South Classroom Windows Forms in BWh Climate: Daylight Performance, View Quality and Energy Efficiency](https://solarlits.com/article/jd-2026-00187) | 10 window_configurations | sDA;ASE;UDI;lighting energy;quality of view;TOPSIS sensitivity |
-| [Integrated Multi-Metric Evaluation of Fixed External Shading Strategies and Window-To-Wall Ratio in a Hot–Dry, Clear-Sky Climate](https://solarlits.com/article/jd-2026-00188) | 3 WWR_scenarios; 6 fixed_shading_families | sDA;UDI;ASE;EUI;thermal comfort hours;feasibility |
-| [Daylight and Thermal Trade-offs of Glazing–Overhang Retrofits in a Hot-Coastal Educational Drawing Hall](https://solarlits.com/article/jd-2026-00058) | 3 glazing_families; 3 overhang_depths; 9 facade_cases; 6 independent_monitoring_days; 42 temperature_pairs; 45 weight_combinations | sDA;ASE exposed area;UDI;cooling load;PMV;MAE;RMSE;rank stability |
-| [Performance Assessment of a Bio-inspired Adaptive Shading System for Improved Daylighting and Glare Control: An Office Building Case Study](https://solarlits.com/article/jd-2026-00061) | 3 view_scenarios; 2 solstice_dates; 3 times_per_date; 18 paired_conditions; 17 conditions_with_DGP_decrease; 7 shaded_disturbing_or_intolerable_conditions | DGP;vertical eye illuminance;glare class;paired change;action count |
-| [Parametric Optimization of Shading Devices to Improve Classroom Daylighting Performance](https://solarlits.com/article/jd-2026-00192) | 4 shading_families; 1 case_classrooms | Study-schedule sDA;ASE;UDI;UGR;lighting energy;view-specific DGP in proposed comparisons |
-| [Assessing the Accuracy of Multispectral Simulation Tools for Predicting Non-Visual Lighting Metrics in Sports Hall Building](https://solarlits.com/article/jd-2026-00181) | 5 badminton_courts | Vertical illuminance error;spectral irradiance error;CS;melanopic EDI |
-
-
-## 光照、眩光与预报协议
-
-| 研究 | 规模与单位 | 输出 | 指标 |
-| --- | --- | --- | --- |
-| [Glare Mitigation using a Differentiable Unified Glare Rating](https://arxiv.org/abs/2607.04796) | 3 radiometric_domains; 64 spatial_map_width; 4096 spatial_map_parameters | 优化材质/光源与连续UGR目标 | Soft/hard UGR;luminance;task illuminance;color shift;convergence time |
-| [Scene Parameter Saliency via Differentiable Light Transport](https://arxiv.org/abs/2607.21562) | 6 max_path_bounces; 1024 samples_per_pixel | 带符号参数导数及材质显著性 | Derivative magnitude/sign;rank agreement;realized metric change;render budget |
-| [Full Dynamic Range Sky-Modelling For Image Based Lighting](https://arxiv.org/abs/2603.05758) | 256 comparison_resolution_low; 512 comparison_resolution_high; 0.5 solar_disk_degrees | FDR天空图及下游光照 | EV;integrated illumination;solid-angle peak quantity;FID;HDR-VDP3;room illuminance |
-| [Single-stage joint diffusion of sky images and clear-sky index for ultra-short-term irradiance forecasting: what the frame-to-irradiance stage discards](https://arxiv.org/abs/2610.21795) | 2 cadence_minutes; 8 history_frames; 8 future_frames; 16 forecast_horizon_minutes; 1998 matched_test_windows | 未来八帧与晴空指数/辐照度分布 | GHI RMSE W/m²;CRPS;CRPSS;interval coverage;ramp-event scores |
-| [AIR: Agentic Inverse Rendering of Indoor Lighting and Materials](https://arxiv.org/abs/2612.08726) | 4 synthetic_rooms; 132 training_images_per_room; 18 heldout_views_per_room; 3 new_lighting_setups | 光源、逐面材质及可重照明Blender场景 | PSNR dB;relative brightness;parameter uncertainty;fact consistency;agent cost |
-
-
-## 空间、辐射与天气事件评价协议
-
-| 研究 | 规模与单位 | 输出 | 指标 |
-| --- | --- | --- | --- |
-| [RoomLight: A 2.5D Illumination Prior for Indoor Environments](https://arxiv.org/abs/2609.28300) | 2233 training_panoramas; 25 external_prior_evaluation_panoramas | 深度对齐辐亮度与可优化面光源 | LDR PSNR/SSIM/LPIPS;linear-HDR PSNR;depth AbsRel;render error |
-| [AEGIR: Modeling Area Emitters for Indoor Inverse Rendering using Gaussian Splatting](https://arxiv.org/abs/2606.28635) | 20000 deferred_optimization_steps; 40 reported_single_GPU_minutes_approx | 可分解的面光源、材质和照明 | PSNR;SSIM;LPIPS;local/environment light reconstruction;render cost |
-| [Artisan3D: Reconstructing 3D Indoor Scenes with Agents that Disambiguate Geometry, Materials, and Lighting](https://arxiv.org/abs/2612.14445) | 5 synthetic_scenes; 5 real_phone_scenes; 5 stage_agent_types; 4 ambiguity_groups | 可编辑几何、材质与灯光 | Perceptual reconstruction;ambiguity diagnosis;edit correctness;time/tokens |
-| [FarSky: Task-Aware Latent-Space Coupling for Generative Intra-Hour Solar Forecasting](https://arxiv.org/abs/2608.11254) | 30 image_interval_seconds; 128 input_image_side_pixels; 60 PVOT_test_days; 12 PVOT_validation_days; 28 METAS_test_days | 未来辐照度分布与天空样本 | RMSE;forecast skill;CRPS;prediction intervals;ramp F1 |
-| [Bidirectional Multimodal Fusion of Sky Images and Time-Series for Solar Forecasting with Large Language Models](https://arxiv.org/abs/2609.11135) | 2 SIRTA_step_minutes; 1 SKIPPD_step_minutes; [16, 32, 64] forecast_steps; 20 SKIPPD_test_days; 100 SKIPPD_validation_days | 各数据集独立定义的多步GHI或PV | Normalized MSE/MAE;clear/cloudy stratification;few-shot error;inference cost |
-| [HoliLight: Holistic Lighting Understanding, Estimation, and Editing](https://arxiv.org/abs/2612.02776) | 5938 real_HDR_panoramas; 9 azimuth_crops_per_panorama; 7 max_OLAT_renders_per_view; 9 diffuse_spheres_in_render_loss | 语义光源、HDR环境图及编辑结果 | Recall@30;direction error;log-intensity error;color angle;shape IoU;render RMSE |
-| [UniHDR: Universal HDR Reconstruction from a Single Image](https://arxiv.org/abs/2611.40149) | 86580 training_LDR_HDR_pairs; 4170 source_panoramas; 181 SI_HDR_test_scenes; 150 Laval_test_panoramas; 117 outdoor_test_panoramas; 12 transformer_evaluations_per_image | 线性HDR图与逆相机响应 | PU21-PSNR/SSIM;highlight energy/quantile/spatial error;render RMSE;sun direction |
-
-
-## 测量、天气与控制决策的评价单位
-
-以下比较分别计量模拟场景、HDR图像、重复测量、参与者和控制事件，将照度、亮度、年度采光指标及偏好对应到各自任务。比较列描述可开展的研究设计。
+以下比较将研究单位与可用目标信息对齐，分别记录校准比例、样本数量、布局候选和预测时域。比较列描述可开展的研究设计。
 
 | 研究 | 输入→输出 | 规模与单位 | 指标 | 比较设计 |
 | --- | --- | --- | --- | --- |
-| [Integrating obstruction effect into daylighting design for home-offices through an interpretable decision-tree model](https://doi.org/10.1016/j.buildenv.2026.115291) | Home-office design and obstruction → 多视觉舒适指标分类 | 11040 parametric scenarios | Daylight/glare outcomes; obstruction groups; rule stability | 11,040个参数化场景构成规则学习范围。比较可固定城市、材料和求解器，按外部遮挡分组，联合检查低遮挡眩光、高遮挡采光不足及规则在新参数域的稳定性。 |
-| [Prediction and multi-objective optimization of daylighting and energy performance in the university library atrium using explainable ensemble model and NSGA-II](https://doi.org/10.1016/j.enbuild.2026.117830) | 中庭、天窗、相邻空间参数与气候 → 采光制冷预测及多目标设计方案 |  | Daylighting; cooling; surrogate error; Pareto/ranking; re-simulation | 天窗、中庭和相邻空间的参数共同组织设计比较。可固定气候及模拟预算，分开评价集成代理、NSGA-II搜索、多准则排序与最终方案复核，并按纬度及空间深度报告敏感性。 |
-| [A human–shading interaction approach for deriving personal vertical illuminance setpoints for shading control in shared offices](https://doi.org/10.1016/j.buildenv.2026.115047) | 遮阳交互事件、工位视向和HDR竖直照度 → 个人行为阈值及动作延迟 |  | Vertical-illuminance setpoint; action delay; person/view context; feedback | 90百分位用于推导情境化行为阈值，工位、视向和时间共同定义样本。比较可分别标记遮阳操作者与受影响同事，记录动作延迟、竖直照度及主动偏好反馈。 |
-| [Comparative analysis of machine learning techniques for workplane illuminance estimation and photosensor placement assessment in DLCs](https://doi.org/10.1016/j.energy.2026.141903) | Ceiling sensor observations → 工作面照度与500lux调光决策 | 8 observation months; 5 sampling interval minutes; 7 model families; 2 ceiling sensors | Regression error; control-range error; threshold decisions; sensor location | SolarLab八个月、五分钟间隔的数据比较七类模型与两处顶棚传感器。可将全范围回归、300–1000 lux控制区间和500 lux阈值决策分别计分，联合报告误调光方向与传感位置。 |
-| [Generalizable annual daylighting performance prediction: Algorithm model for combining DA from individual windows](https://doi.org/10.1016/j.enbuild.2026.117687) | Single-window and morning/afternoon DA → 上午/下午DA分布与多窗DA |  | Single/multi-window DA; hourly-reference agreement; geometry transfer | 单窗DA、上午/下午分量和多窗组合分别定义中间输出。比较可在相同逐时参考下检验组合近似与阈值操作，按对称房间、L形布局、气候和时间设置分组。 |
-| [Real-time optimization of a dynamic solar PV integrated shading design with data-driven reactive control and spatial daylighting prediction](https://doi.org/10.1016/j.buildenv.2026.114718) | PV shading geometry and current conditions → 空间采光、眩光、视野及PV/能耗目标 | 255 shading configurations | Spatial daylight; glare; view; PV generation; net energy; control | 255种平移/旋转构型用于空间采光与眩光预测。比较可固定单窗几何、PV计量和基线控制，分别报告代理精度、视野、发电、照明及全年净能源，并接续现场闭环评价。 |
-| [Multi-point indoor illuminance prediction using hybrid LSTM-XGBoost for daylight-responsive lighting control](https://doi.org/10.1016/j.enbuild.2026.117579) | Multi-point time series → 室内照度 | 3 measurement years; 340312 measurement records; 5 models | Location-specific error; chronological performance; weather/building transfer | 三年340,312条测量记录按时间顺序划分，五模型分别在窗侧与走廊侧评价。比较可固定预测时域和位置，检查季节、天气、传感漂移及新建筑测试，并报告逐位置误差。 |
-| [Generalizable annual daylighting performance prediction: Unified-field encoding for partitioned interiors](https://doi.org/10.1016/j.enbuild.2026.117541) | Partition geometry and encoded conditions → Radiance模拟DA热图 | 3 physical-field channels; 3 semantic-mask channels | DA-field error; partition/obstruction regions; climate transfer | 广州单气候与室外无遮挡构成现有任务域，三通道物理场和三通道语义mask分别编码。比较可固定布局划分，再逐项加入外部遮挡、遮阳和新气候，记录DA场与遮挡区域误差。 |
-| [Interpretable predictive model-based architectural design strategies for mitigating reflected daylight glare in urban residential buildings](https://doi.org/10.1016/j.buildenv.2026.114621) | Building and solar geometry → Daylight Glare Probability |  | DGP RMSE; attribution; human glare feedback; end-to-end time | DGP预测RMSE为0.0413，SHAP描述模型对入射角和立体角等特征的归因。比较可分别记录模拟标签拟合、人员眩光反馈和完整计算成本；0.87毫秒对应模型求值。 |
-| [High dynamic range imaging for visual comfort prediction in building entryways using luminance mapping and deep regression modeling](https://doi.org/10.1016/j.jobe.2026.116224) | Entryway geometry, view, and time → 视场亮度函数与亮度分布 | 8 entryway design types; 288 HDR images | Luminance RMSE; image/time/design holdout; augmentation sensitivity | 八类入口设计生成288幅鱼眼HDR，年度增广采用径向基插值。比较可按原始图像、独立时间和设计留出；21 cd/m²属于实测HDR与Radiance的亮度RMSE，学习模型预测另行计分。 |
-| [Surrogate model-based design optimization of modular façades under multifunctional scenarios](https://doi.org/10.1016/j.buildenv.2026.114475) | Facade-aperture image → DA、GA和TCP空间场 | 12 panel-grid rows; 18 panel-grid columns; 3 spatial layouts | DA; glare autonomy; thermal comfort; evaluation/end-to-end cost | 12×18立面板网格与三种空间布局定义新加坡教学建筑案例。比较可固定搜索和高保真预算，分别计量单次代理求值、全流程时间、DA、眩光与热舒适，并复核所选方案。 |
-| [Daylight-linked lighting control sensing: Real-time prediction of daylight illuminance distribution using non-intrusive image](https://doi.org/10.1016/j.jobe.2026.116166) | Window crop, coordinates, and time → 工作面三个方向照度Eh、Es、Ee | 17344 samples; 11 field days | Daily/weather-group error; R2; threshold/control error | 17,344个样本来自11天现场采集，逐日留出与独立新一天分开。比较可按整日天气和房间分组，保留阴天留出中出现的负R²，联报阈值决策、图像条件与控制误差。 |
-| [A Kriging-Markov hybrid method for real-time spatiotemporal indoor daylight prediction under data-sparse and sensor-limited conditions toward adaptive daylight control applications](https://doi.org/10.1016/j.buildenv.2026.114465) | Sparse sensors and limited history → 未布传感位置与未来时步日光照度/lux |  | Spatial/time prediction error; sensor/history budget; fixed-controller outcomes | 空间未测位置与短时未来时刻构成两类预测目标。比较可明确传感器数量、布局、历史长度和步长，分别检验Kriging、Markov及其组合，再把预测接入固定控制器进行评价。 |
-| [User-centered multi-objective optimization of photovoltaic blinds geometric design integrating daylighting, energy, and visual preference via XGBoost, NSGA-II, discrete choice experiments](https://doi.org/10.1016/j.jobe.2026.115883) | 百叶几何、采光能源标签和VR选择 → Pareto方案、视觉偏好及方案排序 |  | Daylight/energy; Pareto feasibility; choice probabilities; use feedback | VR离散选择用于解释和筛选满足性能约束的Pareto方案。比较可固定几何集合、视觉呈现和选择预算，分别报告采光、能源、选择概率及长期实际使用反馈。 |
-| [A Non-Invasive stacked ensemble framework with shadow correction for Cost-Effective daylight illuminance prediction in buildings](https://doi.org/10.1016/j.enbuild.2026.117116) | Parametric scenes and obstruction correction → 模拟照度及后处理修正 |  | Regional illuminance error; shadow ablation; calibration cost; transfer | 基础stacking与BIC分区阴影修正分别评价，训练数据来源和部署传感需求各自列账。比较可固定基础预测器，改变遮挡比例与修正信息量，联合记录分区误差、校准成本和新场景表现。 |
-| [Machine Learning for Daylight Performance Prediction](https://doi.org/10.3390/app16062757) | Room parameters and sensor position → Climate Studio模拟UDI与DF | 5 validation folds | Daylight prediction; room-level validation; geometry/climate transfer | 单侧窗办公室与有限几何范围定义设计任务，五折结果与房间级划分共同报告。比较可固定模拟与训练预算，分别改变几何类型、外部遮挡和气候，并记录传感点及房间单位。 |
-| [Learning personalized visual comfort: A data-driven adaptive shading control framework using artificial intelligence](https://doi.org/10.1016/j.enbuild.2025.116801) | Blind overrides and illuminance/glare → 个人WPI/DGP范围与行为不匹配 | 4860 simulated profiles; 1 field occupants | Override mismatch; simulated acceptance; explicit preference; adaptation | 4860种模拟画像与一名真实住户的初步测试分别列账。约70%行为不匹配下降和68%→83%接受率主要对应模拟；比较可联报主动覆盖、未操作区间和明确偏好反馈，并追踪跨人适应预算。 |
-| [Physical embedding on building surface spatial relationships shows better performance in graph-based daylight prediction](https://doi.org/10.1016/j.buildenv.2025.114141) | Hierarchical geometry and propagation angles → 模拟采光性能 | 1764 parametric office buildings | Daylight-field error; graph/feature ablation; geometry/climate transfer | 1764个参数化办公建筑的Radiance模拟提供标签，空间—表面—玻璃图和二面角提供几何信息。比较可固定数据和网络容量，分别消融图关系、角度及材料特征，再检验新几何与新气候。 |
-| [Toward AI-assisted, human-centered daylighting operation: Non-invasive daylighting preference evaluation using deep learning](https://doi.org/10.1016/j.buildenv.2025.113761) | Paired adjacent visual conditions → 相邻视觉条件的偏好类别 | 4 participants; 10 HDR cameras | Paired preference; person/event/workstation split; office transfer | 四名参与者和十台HDR相机支持相邻视觉条件的配对偏好学习。比较可按人员、成对事件和工位划分，分别报告近窗与远窗表现，再增加新办公室的独立评价。 |
-| [Automatic evaluation and analysis of indoor visual comfort for sustainable building design using interpretable ensemble learning](https://doi.org/10.1016/j.autcon.2025.106582) | Simulated daylight and glare indicators → UDI、ASE、sGA、GA_window等模拟指标 |  | Simulated metric error; IQR retention; high-glare coverage; human validation | 集成学习拟合模拟采光与眩光标签，SHAP描述模型归因。比较可在固定标签和预算下记录IQR样本保留率、高眩光覆盖率及各指标误差，并将人员主观评价作为独立外部层。 |
+| [Hypercube: A hybrid physics-learning framework for rapid, robust urban building energy modeling](https://doi.org/10.1016/j.apenergy.2026.128467) | GIS轮廓、高度、用途与环境属性 → 逐栋及城区能耗、热特征与计算成本 | 3071 Paris buildings; 2161 San Francisco buildings | Building/district energy error; runtime | 评价同时记录逐栋误差、城区总量与计算时间；28倍加速对应论文的比较流程。迁移比较可逐项改变气候、街区形态和代表单元数量。 |
+| [Multi-objective optimisation of building envelopes: A surrogate-assisted three-tier verification framework](https://doi.org/10.1016/j.buildenv.2026.115340) | 围护结构变量、材料、朝向及气候条件 → 多目标候选及分层物理评价 | 3 climate cases; 789 Pareto designs | Effective U-value; EUI; daylight; feasibility; hypervolume | 搜索层的等效U值、整楼EUI和采光指标分层报告。代理排序、可行性、超体积与外部模拟结果可共同刻画方案从搜索到物理校验的变化。 |
+| [From optimization to generation: A machine learning and morphology-constrained GAN framework for improving energy and thermal performance in residential clusters](https://doi.org/10.1016/j.scs.2026.108004) | 楼群形态参数及气候条件 → 空间布局与四项性能评价 | 5466 cluster samples; 5 climate zones; 1211 Wuhan candidate layouts; 161 Wuhan Pareto solutions | EUI; SEGI; NEUI; OTCA; surrogate R2; TOPSIS | 研究单位为住宅楼群。EUI、太阳能发电强度、净能耗强度与室外热舒适自治率分别评价；代理精度、生成后的重新模拟和决策排序组成三个比较层。 |
+| [Large language model-enhanced multimodal fusion for building energy consumption forecasting](https://doi.org/10.1016/j.engappai.2026.115920) | 能耗时序及文本元数据 → 建筑能耗预测 | 1 office buildings | MSE | 评价以单栋办公楼为单位。比较可固定基础预测器，分别改变元数据、文本编码器和路由模块，并用逐楼留出设置延展语义迁移分析。 |
+| [Automated urban energy assessment: From thermal flyover to AI-driven retrofit prioritization for sustainable cities](https://doi.org/10.1016/j.scs.2026.107589) | 单次热航测、建筑空间特征和EPC属性 → EUI评价与热影像—EPC差异筛查 | 1190 filtered regression samples | EUI regression error; anomaly-ranking AUC | 主回归与异常筛查分开评价。剔除高EUI记录后的1190个样本用于主分析；异常尾部的AUC属于诊断排序，年度EUI回归与现场表计核验各自报告。 |
+| [A cross-building few-shot energy load forecasting framework via transferable temporal learning and residual correction](https://doi.org/10.1016/j.enbuild.2026.117530) | 源楼负荷、物理运行特征及目标楼连续校准前缀 → 目标楼负荷预测及残差修正 | 5 campus buildings | RMSE; target calibration fraction | 目标校准比例为3%–10%。比较可固定同一连续前缀与源楼集合，分解基础迁移、小时—季节残差及集成权重的贡献，并分别测试新校园和新气候。 |
+| [Rethinking keys in data-driven short-term building energy predictions: Towards standardized methods for data preparation, model training and evaluation](https://doi.org/10.1016/j.aei.2026.104579) | 32栋建筑实测时序及数据处理配置 → 24小时超前预测与流程比较 | 32 measured buildings; 8 research questions; 24 forecast horizon hours | Forecast error; ranking stability | 比较单位包括建筑、预测时域与完整分析流程。可固定建筑留出与测试日期，再逐项改变填补、归一化、训练规模和误差汇总方式，观察方法排序的稳定性。 |
+| [Physics vs structure: A systematic benchmark of learning strategies for multi-zone building thermal dynamics](https://doi.org/10.1016/j.enbuild.2026.117472) | 多热区商业建筑仿真轨迹及数据预算 → 短期与长期热动态预测 | 5 model families | Short/long-horizon prediction error; runtime; physical consistency | 该建筑类型的多数测试中，解耦非线性模型取得较好的预测与分布外结果。比较可把物理一致性、耦合强度、数据预算和开发成本并列，形成场景化模型选择。 |
+| [Warming up cold starts for building energy forecasting: Federated training with Bayesian regularization and expectation-maximization](https://doi.org/10.1016/j.eswa.2026.131658) | 分布式建筑负荷时序与客户端划分 → 参与及新客户端的负荷预测 |  | Per-building forecast error; communication; local training cost | 比较可明确目标楼的输入信息、标签预算和客户端划分，同时记录逐楼误差、通信与本地训练成本；数据访问规则与隐私机制分别描述。 |
+| [Cross-building energy consumption forecasting with deep transfer learning](https://doi.org/10.1016/j.jobe.2025.114695) | 源楼时序及带标签的目标适应数据 → 适应后的目标楼能耗预测 | 5 transfer strategies; 12 source data months; 2 target data months | Forecast error; transfer improvement; adaptation budget | 案例包含12个月源数据与2个月目标数据。比较可联合报告目标标签量、可训练参数和逐楼误差；最高迁移改善率对应案例中的预测指标。 |
+
+
+## 输入输出与独立比较单位
+
+以下协议整理输入输出与评价设计。比较先固定数据、运行和计算预算，再改变具体机制。指标列给出评价量，比较列描述可开展的实验。
+
+| 研究 | 输入→输出 | 规模与单位 | 指标 | 比较设计 |
+| --- | --- | --- | --- | --- |
+| [A graph-based Seq2Seq framework for causal discovery and out-of-distribution forecasting in building energy systems](https://doi.org/10.1016/j.apenergy.2026.127998) | 多变量运行时序、可控变量及BOPTEST工况 → 多步能耗轨迹及反事实情景 |  | Forecast error; regime-shift error; graph-learning runtime | 在BOPTEST v0.9.0生成的工况中固定历史长度与预测时域，分别改变图结构、编码器和控制分布。对照记录分布内误差、工况迁移误差与图学习计算成本。 |
+| [AI-empowered prediction of office building energy use from single-view conceptual images for early-stage design](https://doi.org/10.1016/j.apenergy.2025.127289) | 办公建筑单视概念图及恢复的三维体素 → 早期办公建筑能耗预测 |  | Reconstruction error; energy prediction error; design ranking | 固定构造、HVAC与运行时程，分别评价三维恢复和能耗回归。按建筑形体及视角留出，比较体素表示、掩码预训练和对比学习的贡献，并记录概念图到性能排序的误差传播。 |
+| [RCBldGH: Integrating enhanced RC thermal networks to parametric modeling and design for rapid building energy simulation and optimization](https://doi.org/10.1016/j.eswa.2026.131969) | Grasshopper几何、热区参数、逐时太阳辐射与遮挡 → 7R1C热网络负荷与形体优化评价 |  | Load correlation; load bias; design ranking; single-thread runtime | 在相同气候、热区和运行条件下对照RC计算与EnergyPlus。相关性、负荷偏差和方案排序共同报告；时间步长与单线程计算时间随结果列出，连接快速筛选和精细复算。 |
+| [A Transferable and Interpretable CNN-Based Multimodal Framework Integrating Floor-Plan Images and Energy-Efficiency Features for Early-Stage Building Energy Modeling](https://doi.org/10.1016/j.aei.2026.105015) | 住宅平面图像与数值能效特征 → 建筑能耗回归与特征解释 |  | Energy prediction error; cross-city transfer; feature attribution | 按建筑和城市划分测试集，固定目标标签预算，比较图像、数值特征及两者融合。迁移精度与显著区域分析分别报告，设计变量变化再通过同条件模拟检查。 |
+| [Semi-automated reconstruction and editing of building energy models from vector floor plans](https://doi.org/10.1016/j.autcon.2026.106882) | 矢量平面、人工竖向尺寸及语言编辑指令 → 空间拓扑、可编辑gbXML及模拟结果 |  | Geometry/topology accuracy; runnable-model rate; energy agreement; editing effort | 沿墙线识别、空间闭合、拓扑重建、gbXML运行和能耗比较逐层评价。编辑测试保持原始几何与运行属性的对应关系，同时记录人工输入数量、成功转换比例和错误修复成本。 |
+| [Bench2X: A two-stage explainable AI framework for building end-use energy benchmarking](https://doi.org/10.1016/j.aei.2026.104529) | 建筑属性、天气及终端用能信息 → 分组后的终端用能基准 |  | End-use prediction error; group stability; benchmark ranking | 在训练分区内完成聚类和特征处理，再于独立建筑评价终端用能。对照分组粒度、集成预测与任务依赖结构，分别报告各终端误差、分组稳定性和对标排序。 |
+| [Operational day-ahead load forecasting using graph-based data-driven urban building energy modeling](https://doi.org/10.1016/j.buildenv.2026.114384) | 校园多楼历史负荷及建筑关系图 → 逐楼次日负荷轨迹 |  | Building forecast error; district peak error; missing-data robustness | 共享时序骨干和训练预算，对照GCN、GAT、GraphSAGE及不同邻接。按单楼、多楼、连续缺失和极端天气分组，联合比较逐楼误差、城区峰值和缺失条件下的稳定性。 |
+| [Component-wise similarity analysis and component-level transfer learning for building energy consumption prediction](https://doi.org/10.1016/j.enbuild.2026.118177) | 源楼及目标楼负荷、VMD频带与可用目标样本 → 分量迁移后的目标负荷预测 |  | Band-wise and total-load error; peak timing; adaptation budget | 将分量加权DTW源选择、长短时预测分支与微调策略逐项对照。固定目标标签时段及参数预算，分别记录各频带、完整负荷和峰值时刻的误差，观察源选择随季节的变化。 |
+| [A simulation-informed data-driven thermal zoning automation framework for urban building energy modeling with applications to community-scale and archetype-based modeling](https://doi.org/10.1016/j.enbuild.2026.117630) | 空间固有室温模拟与建筑构造、运行条件 → 热响应分区及城市建筑能耗 |  | Zone count; building/district energy error; preprocessing and simulation runtime | 在相同构造和时程下比较K-medoids、层次聚类与几何分区。把预处理模拟计入预算，联合记录热区数量、逐楼计量误差、区域汇总误差和运行时间。 |
+| [Urban-scale estimation of window-to-wall ratio from street view imagery via computer vision for improved building energy modeling](https://doi.org/10.1016/j.apenergy.2026.127549) | 街景立面图像及人工窗墙比标注 → 逐立面窗墙比与更新后的城市能耗 |  | Window-to-wall-ratio error; building energy error; retrofit ranking | 图像评价按遮挡、眩光和低对比分层，能耗评价同时保留全体建筑与改善子集。以相同原型和天气比较默认窗墙比、视觉估计及人工参考，并检查改造候选排序。 |
+| [Machine learning-enhanced hybrid modeling approach for better identification of a building thermal network model and improved prediction](https://doi.org/10.1016/j.enbuild.2026.117285) | 实测校准模型生成的状态、输入和扰动序列 → 热网络辨识、扰动估计与温度预测 |  | Identification error; disturbance error; temperature error; rollout stability | 对模型结构、扰动预测器和选模检验做配对消融。记录已知模拟参数、温度残差和多步稳定性，并以独立运行时段检查扰动估计对预测及控制的贡献。 |
+| [A scalable and efficient framework for city-scale building energy modeling with microclimate considerations](https://doi.org/10.1016/j.scs.2026.107187) | 街区形态、TMY、UWG修正天气与邻楼遮挡 → 街区及城市建筑能耗 |  | Weather-boundary change; block/city energy; runtime | 采用天气修正×邻楼遮挡的组合对照，并固定原型与运行参数。分别量化天气边界变化、街区负荷差异、城市汇总和计算成本，连接局地气候处理与城市建模选择。 |
+| [CUBE: An open-source calculator for urban building energy enabling city-scale modeling and batch simulation](https://doi.org/10.1016/j.enbuild.2026.117969) | 多源城市存量、几何和空间属性 → 修复后的建筑模型、批量模拟与空间结果 |  | Runnable-model fraction; per-building time; throughput; meter agreement | 在数据融合、拓扑修复、模型生成与并行计算各阶段保留样本分母。模型运行比例、每栋处理时间、城市吞吐量与计量误差组成流程评价，按城市和输入完整度比较。 |
+| [Physics-informed neural ordinary differential equations for multi-zone residential thermal modeling](https://doi.org/10.1016/j.enbuild.2025.116623) | 住宅恒温器观测、不等间隔时间戳及局地热输入 → 多区连续时间温度与输入归因 |  | Temperature prediction error; sampling robustness; rollout stability; response direction | 固定住宅与观测时长，对照采样间隔、物理掩码和局地输入。联合报告单步误差、多步稳定性及采暖和太阳得热的响应方向，再在共享控制器下比较动作结果。 |
+| [Preventing parasitic learning in online identification of building RC thermal models: A stochastic-volatility Rao–Blackwellized particle filter](https://doi.org/10.1016/j.enbuild.2026.117997) | 半合成及实楼输入输出、RC状态和未测热增益 → 在线RC参数、状态与预测区间 |  | Parameter drift; input-output prediction error; interval score | 半合成五状态案例提供参数参考，实楼四状态案例提供输入输出检验。固定粒子数和观测预算，对照随机波动开关，比较参数漂移、预测误差及区间评分随热增益变化的响应。 |
+| [TSDAM: A time-series domain adaptation model for building energy prediction under data scarcity](https://doi.org/10.1016/j.enbuild.2026.117017) | 源楼时序、天气及分档目标标签 → 目标建筑负荷预测 |  | Building-wise forecast error; target-label budget; adaptation cost | 按轻度、重度和极端少样本分别报告目标标签量。共享源楼划分，逐项对照多尺度时序、天气注意力与随机域适配器，以逐楼误差和适应成本绘制标签预算曲线。 |
+| [DemAEndGAN: Cross-modal hourly building energy demand prediction with autoencoders and generative adversarial networks](https://doi.org/10.1016/j.enbuild.2026.117334) | 建筑轴测图像及城市语境 → 逐时随机需求与潜空间设计变化 |  | Hourly distribution agreement; peak demand; design ranking | 固定图像所对应的材料、系统和运行假设，对照几何VAE与条件生成模块。用独立模拟或计量评价逐时分布、峰值和设计排序，并按形体与城市语境留出。 |
+| [Surrogate model evaluation and building energy benchmarking for commercial buildings](https://doi.org/10.1016/j.enbuild.2026.117033) | OpenStudio/EnergyPlus效率参数样本与气候 → 小型办公及条形商业建筑能耗基准 |  | Electricity/natural-gas prediction error; efficiency ranking | 按建筑类型、六种HVAC及电气/天然气终端分别评价。共享模拟样本和测试分区，比较交互项、变换、分段与正则化，联合考察代理误差和效率排序。 |
+| [Understanding and improving building energy prediction via data characteristic analysis and adaptive training data reconstruction](https://doi.org/10.1016/j.enbuild.2026.117913) | 四类公共建筑负荷及训练期模式特征 → 重构训练集后的能耗预测及解释 |  | Forecast error by regime; training-set size; selection cost | 训练分区内拟合相似性、特征和算法选择，再按连续时段评价。分别报告过渡期及稳定运行期，比较固定训练集、相似性重构和自动选择的误差与样本成本。 |
+| [Uncertainty-aware hybrid modeling for spatial thermal forecasting in historic buildings with incomplete structural information](https://doi.org/10.1016/j.jobe.2026.115231) | 历史建筑稀疏室温、空间关系与环境输入 → 空间多步温度预测与不确定性 |  | Temperature error; interval coverage and width; room-wise transfer | 以房间和连续时间留出比较图注意力、Bayesian LSTM及组合模型。按监测密度记录温度误差、区间宽度与覆盖率，并将主房间、扩展房间和新建筑作为逐级泛化测试。 |
+| [Machine learning-based forecasting of campus building energy consumption under climate change scenarios: Toward sustainable energy management](https://doi.org/10.1016/j.engappai.2026.114240) | 单栋校园建筑历史负荷与SSP5-8.5天气情景 → 历史用电预测及2028–2048情景投影 |  | Historical forecast error; scenario sensitivity; peak change | 历史测试共享TPE调参预算，比较RF、MLP和LSTM。未来投影分别改变天气、运行时程与占用假设，联合报告基线拟合、情景敏感性和峰值变化，保持年份与情景标签。 |
+| [Quantifying urban building shading effect for data-driven building energy modeling](https://doi.org/10.1016/j.buildenv.2025.114011) | 建筑属性、天气及按朝向和时间聚合的遮挡特征 → 建筑月度能耗预测 |  | Monthly energy error; shading-feature cost; density-wise transfer | 共享建筑、天气和模型，比较年均、朝向及细时间遮挡描述。按类型和密度留出，连接特征计算成本、月度误差和高密度街区收益，并对模拟与计量参考分别记录。 |
+| [Temporal graph convolutional networks with morphological adjacency matrix: microclimate prediction for building energy modeling](https://doi.org/10.1016/j.enbuild.2026.118051) | 多站点天气、空间坐标及城市形态邻接 → 微气候时间序列与能耗边界条件 |  | Weather forecast error; extreme-period error; downstream load error | 以站点和连续时段隔离滑窗，比较单站GRU、多站GRU与形态图。分别评价天气误差、极端时段和下游建筑负荷，改变邻接构造以定位空间信息的贡献。 |
+| [Building energy prediction under future climate scenarios: A Hybrid multi-scale graph–temporal framework with physics-based corrections](https://doi.org/10.1016/j.enbuild.2026.118271) | 历史负荷、特征关系图与未来天气及运行假设 → 分量负荷与物理修正后的未来能耗 |  | Historical load error; scenario range; peak ranking | 历史阶段按峰值和过渡期比较多尺度分解、特征图与BiLSTM。未来阶段逐项加入经验天气关系、热力和运行修正，记录不同假设下的能耗范围及峰值排序。 |
+| [An AI-augmented urban building energy Modeling framework integrating physics-based simulation, machine learning, and computer vision: The CityEnerTwin UBEM module](https://doi.org/10.1016/j.enbuild.2026.117984) | 立面视觉语义、城市存量和本地原型 → 物理模拟、预测代理及城市情景结果 |  | Attribute accuracy; building/city energy error; module coverage; runtime | 沿视觉属性、原型映射、物理模拟和代理预测保留逐级误差。按城市和输入覆盖率比较模块组合，同时固定隐藏构造、系统及运行假设，报告逐栋与城市汇总结果。 |
+| [Physics-informed neural networks with continuous-time thermal modelling for model predictive control of building energy systems in demand response](https://doi.org/10.1016/j.enbuild.2025.116864) | BOPTEST热泵系统观测、连续时间热方程与控制约束 → 温度预测与热泵MPC动作 |  | Temperature error; MPC cost; comfort violations | 交叉比较训练数据量和物理损失权重，统一MPC目标、约束与天气。分别记录单步/多步温度误差、典型/峰值时段费用和舒适违约，连接预测品质与闭环决策。 |
+| [A nonparametric least squares method for flexible modeling and benchmarking of energy performance in school buildings](https://doi.org/10.1016/j.enbuild.2026.118185) | 学校建筑属性、运行条件及能耗 → 凹凸组合响应函数与能效基准 |  | Benchmark prediction error; extrapolation stability; ranking | 在共享学校分区下比较NLS-cave、NLS-vex和常规回归。固定正则选择预算，按样本量和属性范围评价误差、外推稳定性及对标排序，观察混合曲率的收益。 |
+| [Diagnosing peer-group misfit in registry-based urban building energy benchmarks](https://doi.org/10.1016/j.scs.2026.107903) | 登记用途、年度能耗及月度负荷形状 → 同用途分组内的异质性诊断 |  | Within-group dispersion; year-to-year stability; benchmark ranking | 并列年度结构、持续负荷组成和季节响应三个视角，在独立年份检查重复出现的偏离。比较原用途分组与细化分组的稳定性、组内离散和对标排序，记录各组规模。 |
+| [A data-driven iterative digital twin framework for dynamic building energy performance: Integrating virtual sensing and anomaly diagnosis](https://doi.org/10.1016/j.enbuild.2026.117763) | 房间、设备、墙体与传感节点的时空异构图 → 虚拟感知、异常诊断和迭代性能更新 |  | Sensing error; diagnosis performance; update cost; missing-data robustness | 分别评价感知、诊断、优化及更新环节，迭代过程按时间记录可用输入。GEP III三栋办公与实楼案例分列，人工缺失和真实传感故障分层比较，并记录误差与更新成本。 |
+| [From physics to machine learning in forecasting thermal load of a district-heated residential building: Assessment of different methods and influence of input data](https://doi.org/10.1016/j.enbuild.2026.117435) | 区域供热住宅的天气、控制方式和热负荷 → 供热负荷预测与控制方式下的模型表现 |  | Heating-load forecast error; bias; control-regime transfer | 将2018–2021天气控制与2021–2024预测控制时段分列，比较校准EnergyPlus、NARX和等效温度模型。按时域、偏差及工况变化评价，并共享可用天气和调参预算。 |
+| [A dynamic time warping-enhanced transfer learning framework for cooling load prediction in data-scarce buildings: a multi-building case study](https://doi.org/10.1016/j.enbuild.2026.117148) | 多楼冷负荷、运行特征及可用目标历史 → 源楼选择与目标冷负荷预测 |  | Cooling-load forecast error; source-selection stability; target-label budget | 在相同目标历史窗口内比较多维DTW源选择，固定微调标签和模型预算。LSTM与LightGBM分别设置同楼训练、迁移和源选择对照，报告逐楼误差及季节稳定性。 |

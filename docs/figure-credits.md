@@ -2,123 +2,123 @@
 
 下列论文原图采用各自注明的许可。图片保持原内容，图注提供中文解读。
 
-## Figure 9 · mtl-light-df-chain-2026
+## Figure 1 · building-data-genome-2-2020
 
-**MTL-Light: An Explainable Chained Multi-Task Learning Framework for Rapid Daylighting Performance Prediction in Office Units**
+**The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition**
 
-Gaoyang Liu, Yuting Chen, Yue Zeng.
+Clayton Miller, Anjukan Kathirgamanathan, Bianca Picchetti, Pandarasamy Arjunan, June Young Park, Zoltan Nagy, Paul Raftery, Brodie W. Hobson, Zixiao Shi, Forrest Meggers.
 
-[Paper](https://www.mdpi.com/2075-5309/16/10/2025) · [Original figure](https://mdpi-res.com/buildings/buildings-16-02025/article_deploy/html/images/buildings-16-02025-g009.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/mtl-light-df-chain-2026-fig-09.png)
+[Paper](https://doi.org/10.1038/s41597-020-00712-x) · [Original figure](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/cb66/7591488/630998bdf86b/41597_2020_712_Fig1_HTML.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/building-data-genome-2-2020-fig-01.jpg)
 
-## Figure 15 · mtl-light-df-chain-2026
+## Figure 3 · building-data-genome-2-2020
 
-**MTL-Light: An Explainable Chained Multi-Task Learning Framework for Rapid Daylighting Performance Prediction in Office Units**
+**The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition**
 
-Gaoyang Liu, Yuting Chen, Yue Zeng.
+Clayton Miller, Anjukan Kathirgamanathan, Bianca Picchetti, Pandarasamy Arjunan, June Young Park, Zoltan Nagy, Paul Raftery, Brodie W. Hobson, Zixiao Shi, Forrest Meggers.
 
-[Paper](https://www.mdpi.com/2075-5309/16/10/2025) · [Original figure](https://mdpi-res.com/buildings/buildings-16-02025/article_deploy/html/images/buildings-16-02025-g015.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/mtl-light-df-chain-2026-fig-15.png)
+[Paper](https://doi.org/10.1038/s41597-020-00712-x) · [Original figure](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/cb66/7591488/0761bb7dd8c0/41597_2020_712_Fig3_HTML.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/building-data-genome-2-2020-fig-03.jpg)
 
-## Figure 2 · mtl-light-df-chain-2026
+## Figure 4 · buildingsbench-2023
 
-**MTL-Light: An Explainable Chained Multi-Task Learning Framework for Rapid Daylighting Performance Prediction in Office Units**
+**BuildingsBench: A Large-Scale Dataset of 900K Buildings and Benchmark for Short-Term Load Forecasting**
 
-Gaoyang Liu, Yuting Chen, Yue Zeng.
+Patrick Emami, Abhijeet Sahu, Peter Graf.
 
-[Paper](https://www.mdpi.com/2075-5309/16/10/2025) · [Original figure](https://mdpi-res.com/buildings/buildings-16-02025/article_deploy/html/images/buildings-16-02025-g002.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/mtl-light-df-chain-2026-fig-02.png)
+[Paper](https://arxiv.org/html/2307.00142v3) · [Original figure](https://arxiv.org/html/2307.00142v3/TL_parameters.svg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/buildingsbench-2023-fig-04.svg)
 
-## Figure 1 · mtl-light-df-chain-2026
 
-**MTL-Light: An Explainable Chained Multi-Task Learning Framework for Rapid Daylighting Performance Prediction in Office Units**
+## Figure 1 · dysense-monthly-energy-2026
 
-Gaoyang Liu, Yuting Chen, Yue Zeng.
+**DySENSE: Dynamic Spatiotemporal ENergy Synthesis and Emulation with Satellite Imagery**
 
-[Paper](https://www.mdpi.com/2075-5309/16/10/2025) · [Original figure](https://mdpi-res.com/buildings/buildings-16-02025/article_deploy/html/images/buildings-16-02025-g001.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/mtl-light-df-chain-2026-fig-01.png)
+Kailai Sun, Zijie Gao, Mingyi He, Can Rong, Alok Prakash, Baoshen Guo, Shenhao Wang, Jinhua Zhao.
 
-## Figure 5 · mtl-light-df-chain-2026
+[Paper](https://arxiv.org/html/2611.17878v1) · [Original figure](https://arxiv.org/html/2611.17878v1/fig/framework.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/dysense-framework-fig01.png)
+## Figure 2 · building-data-genome-2-2020
 
-**MTL-Light: An Explainable Chained Multi-Task Learning Framework for Rapid Daylighting Performance Prediction in Office Units**
+**The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition**
 
-Gaoyang Liu, Yuting Chen, Yue Zeng.
+Clayton Miller, Anjukan Kathirgamanathan, Bianca Picchetti, Pandarasamy Arjunan, June Young Park, Zoltan Nagy, Paul Raftery, Brodie W. Hobson, Zixiao Shi, Forrest Meggers.
 
-[Paper](https://www.mdpi.com/2075-5309/16/10/2025) · [Original figure](https://mdpi-res.com/buildings/buildings-16-02025/article_deploy/html/images/buildings-16-02025-g005.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/mtl-light-df-chain-2026-fig-05.png)
+[Paper](https://doi.org/10.1038/s41597-020-00712-x) · [Original figure](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/cb66/7591488/bed688e648e6/41597_2020_712_Fig2_HTML.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/building-data-genome-2-2020-fig-02.jpg)
 
-## Figure 8 · mtl-light-df-chain-2026
+## Figure 4 · building-data-genome-2-2020
 
-**MTL-Light: An Explainable Chained Multi-Task Learning Framework for Rapid Daylighting Performance Prediction in Office Units**
+**The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition**
 
-Gaoyang Liu, Yuting Chen, Yue Zeng.
+Clayton Miller, Anjukan Kathirgamanathan, Bianca Picchetti, Pandarasamy Arjunan, June Young Park, Zoltan Nagy, Paul Raftery, Brodie W. Hobson, Zixiao Shi, Forrest Meggers.
 
-[Paper](https://www.mdpi.com/2075-5309/16/10/2025) · [Original figure](https://mdpi-res.com/buildings/buildings-16-02025/article_deploy/html/images/buildings-16-02025-g008.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/mtl-light-df-chain-2026-fig-08.png)
+[Paper](https://doi.org/10.1038/s41597-020-00712-x) · [Original figure](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/cb66/7591488/e0a94eca6dcf/41597_2020_712_Fig4_HTML.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/building-data-genome-2-2020-fig-04.jpg)
 
-## Figure 13 · mtl-light-df-chain-2026
+## Figure 5 · building-data-genome-2-2020
 
-**MTL-Light: An Explainable Chained Multi-Task Learning Framework for Rapid Daylighting Performance Prediction in Office Units**
+**The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition**
 
-Gaoyang Liu, Yuting Chen, Yue Zeng.
+Clayton Miller, Anjukan Kathirgamanathan, Bianca Picchetti, Pandarasamy Arjunan, June Young Park, Zoltan Nagy, Paul Raftery, Brodie W. Hobson, Zixiao Shi, Forrest Meggers.
 
-[Paper](https://www.mdpi.com/2075-5309/16/10/2025) · [Original figure](https://mdpi-res.com/buildings/buildings-16-02025/article_deploy/html/images/buildings-16-02025-g013.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/mtl-light-df-chain-2026-fig-13.png)
+[Paper](https://doi.org/10.1038/s41597-020-00712-x) · [Original figure](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/cb66/7591488/6fee1432688f/41597_2020_712_Fig5_HTML.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/building-data-genome-2-2020-fig-05.jpg)
 
-## Figure 2 · dayann-workflow-2026
+## Figure 2 · dysense-monthly-energy-2026
 
-**Machine Learning for Daylight Performance Prediction**
+**DySENSE: Dynamic Spatiotemporal ENergy Synthesis and Emulation with Satellite Imagery**
 
-Zeynep Keskin Tang, Ilker Karadag.
+Kailai Sun, Zijie Gao, Mingyi He, Can Rong, Alok Prakash, Baoshen Guo, Shenhao Wang, Jinhua Zhao.
 
-[Paper](https://www.mdpi.com/2076-3417/16/6/2757) · [Original figure](https://mdpi-res.com/applsci/applsci-16-02757/article_deploy/html/images/applsci-16-02757-g002.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/dayann-workflow-2026-fig-02.png)
+[Paper](https://arxiv.org/abs/2611.17878) · [Original figure](https://arxiv.org/html/2611.17878v1/fig/res-monthly.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/dysense-monthly-energy-2026-fig-02.png)
 
-## Figure 4 · dayann-workflow-2026
+## Figure 3 · dysense-monthly-energy-2026
 
-**Machine Learning for Daylight Performance Prediction**
+**DySENSE: Dynamic Spatiotemporal ENergy Synthesis and Emulation with Satellite Imagery**
 
-Zeynep Keskin Tang, Ilker Karadag.
+Kailai Sun, Zijie Gao, Mingyi He, Can Rong, Alok Prakash, Baoshen Guo, Shenhao Wang, Jinhua Zhao.
 
-[Paper](https://www.mdpi.com/2076-3417/16/6/2757) · [Original figure](https://mdpi-res.com/applsci/applsci-16-02757/article_deploy/html/images/applsci-16-02757-g004.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/dayann-workflow-2026-fig-04.png)
+[Paper](https://arxiv.org/abs/2611.17878) · [Original figure](https://arxiv.org/html/2611.17878v1/fig/res-cases.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/dysense-monthly-energy-2026-fig-03.png)
 
-## Figure 9 · dayann-workflow-2026
+## Figure 4 · dysense-monthly-energy-2026
 
-**Machine Learning for Daylight Performance Prediction**
+**DySENSE: Dynamic Spatiotemporal ENergy Synthesis and Emulation with Satellite Imagery**
 
-Zeynep Keskin Tang, Ilker Karadag.
+Kailai Sun, Zijie Gao, Mingyi He, Can Rong, Alok Prakash, Baoshen Guo, Shenhao Wang, Jinhua Zhao.
 
-[Paper](https://www.mdpi.com/2076-3417/16/6/2757) · [Original figure](https://mdpi-res.com/applsci/applsci-16-02757/article_deploy/html/images/applsci-16-02757-g009.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/dayann-workflow-2026-fig-09.png)
+[Paper](https://arxiv.org/abs/2611.17878) · [Original figure](https://arxiv.org/html/2611.17878v1/fig/4in1.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/dysense-monthly-energy-2026-fig-04.png)
 
-## Figure 1 · classroom-pareto-mlp-2026
+## Figure 5 · dysense-monthly-energy-2026
 
-**Rapid Evaluation of University Classrooms Using an MLP Classification Model Based on Daylight–Thermal Performance**
+**DySENSE: Dynamic Spatiotemporal ENergy Synthesis and Emulation with Satellite Imagery**
 
-Jin Yan, Xingyi Gu, Guodong Wu, Lu Wang, Nian Si, Yongjian Zhao, Dongchen Han.
+Kailai Sun, Zijie Gao, Mingyi He, Can Rong, Alok Prakash, Baoshen Guo, Shenhao Wang, Jinhua Zhao.
 
-[Paper](https://www.mdpi.com/2075-5309/16/8/1566) · [Original figure](https://mdpi-res.com/buildings/buildings-16-01566/article_deploy/html/images/buildings-16-01566-g001.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/classroom-pareto-mlp-2026-fig-01.png)
+[Paper](https://arxiv.org/abs/2611.17878) · [Original figure](https://arxiv.org/html/2611.17878v1/fig/image-3city.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/dysense-monthly-energy-2026-fig-05.png)
 
-## Figure 5 · classroom-pareto-mlp-2026
+## Figure 2 · buildingsbench-2023
 
-**Rapid Evaluation of University Classrooms Using an MLP Classification Model Based on Daylight–Thermal Performance**
+**BuildingsBench: A Large-Scale Dataset of 900K Buildings and Benchmark for Short-Term Load Forecasting**
 
-Jin Yan, Xingyi Gu, Guodong Wu, Lu Wang, Nian Si, Yongjian Zhao, Dongchen Han.
+Patrick Emami, Abhijeet Sahu, Peter Graf.
 
-[Paper](https://www.mdpi.com/2075-5309/16/8/1566) · [Original figure](https://mdpi-res.com/buildings/buildings-16-01566/article_deploy/html/images/buildings-16-01566-g005.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/classroom-pareto-mlp-2026-fig-05.png)
+[Paper](https://papers.nips.cc/paper_files/paper/2023/hash/3f17bf868966df01ca125e5bbc9ee24e-Abstract-Datasets_and_Benchmarks.html) · [Original figure](https://arxiv.org/pdf/2307.00142v3#page=8) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/buildingsbench-2023-fig-02.png)
 
-## Figure 6 · classroom-pareto-mlp-2026
+## Figure 3 · buildingsbench-2023
 
-**Rapid Evaluation of University Classrooms Using an MLP Classification Model Based on Daylight–Thermal Performance**
+**BuildingsBench: A Large-Scale Dataset of 900K Buildings and Benchmark for Short-Term Load Forecasting**
 
-Jin Yan, Xingyi Gu, Guodong Wu, Lu Wang, Nian Si, Yongjian Zhao, Dongchen Han.
+Patrick Emami, Abhijeet Sahu, Peter Graf.
 
-[Paper](https://www.mdpi.com/2075-5309/16/8/1566) · [Original figure](https://mdpi-res.com/buildings/buildings-16-01566/article_deploy/html/images/buildings-16-01566-g006.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/classroom-pareto-mlp-2026-fig-06.png)
+[Paper](https://papers.nips.cc/paper_files/paper/2023/hash/3f17bf868966df01ca125e5bbc9ee24e-Abstract-Datasets_and_Benchmarks.html) · [Original figure](https://arxiv.org/pdf/2307.00142v3#page=9) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/buildingsbench-2023-fig-03.png)
 
-## Figure 13 · dayann-workflow-2026
+## Figure 5 · buildingsbench-2023
 
-**Machine Learning for Daylight Performance Prediction**
+**BuildingsBench: A Large-Scale Dataset of 900K Buildings and Benchmark for Short-Term Load Forecasting**
 
-Zeynep Keskin Tang, Ilker Karadag.
+Patrick Emami, Abhijeet Sahu, Peter Graf.
 
-[Paper](https://www.mdpi.com/2076-3417/16/6/2757) · [Original figure](https://mdpi-res.com/applsci/applsci-16-02757/article_deploy/html/images/applsci-16-02757-g013.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/dayann-workflow-2026-fig-13.png)
+[Paper](https://papers.nips.cc/paper_files/paper/2023/hash/3f17bf868966df01ca125e5bbc9ee24e-Abstract-Datasets_and_Benchmarks.html) · [Original figure](https://arxiv.org/pdf/2307.00142v3#page=23) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/buildingsbench-2023-fig-05.png)
 
-## Figure 3 · classroom-pareto-mlp-2026
+## Figure 7 · buildingsbench-2023
 
-**Rapid Evaluation of University Classrooms Using an MLP Classification Model Based on Daylight–Thermal Performance**
+**BuildingsBench: A Large-Scale Dataset of 900K Buildings and Benchmark for Short-Term Load Forecasting**
 
-Jin Yan, Xingyi Gu, Guodong Wu, Lu Wang, Nian Si, Yongjian Zhao, Dongchen Han.
+Patrick Emami, Abhijeet Sahu, Peter Graf.
 
-[Paper](https://www.mdpi.com/2075-5309/16/8/1566) · [Original figure](https://mdpi-res.com/buildings/buildings-16-01566/article_deploy/html/images/buildings-16-01566-g003.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/classroom-pareto-mlp-2026-fig-03.png)
+[Paper](https://papers.nips.cc/paper_files/paper/2023/hash/3f17bf868966df01ca125e5bbc9ee24e-Abstract-Datasets_and_Benchmarks.html) · [Original figure](https://arxiv.org/pdf/2307.00142v3#page=26) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Local figure](../assets/figures/buildingsbench-2023-fig-07.png)
 
